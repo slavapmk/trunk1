@@ -1,90 +1,34 @@
 <!doctype html>
-<html lang="ru">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Regionflow — платформа межрегиональной репликации объектных хранилищ, снимков и наборов данных.">
-<title>Regionflow — межрегиональная репликация</title>
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css">
-<script src="app.js" defer></script>
-</head>
-<body>
-<a class="skip" href="#main">К содержимому</a>
-<header class="top"><div class="wrap nav">
-<a class="brand" href="#"><img src="icon.svg" alt="" width="34" height="34">regionflow<span>.</span></a>
-<nav aria-label="Основная навигация"><a href="#platform">Платформа</a><a href="#regions">Регионы</a><a href="#docs">Документация</a></nav>
-<a class="btn ghost small" href="#console">Открыть демо <span aria-hidden="true">↗</span></a>
-</div></header>
-<main id="main">
-<section class="hero wrap">
-<div class="hero-copy">
-<p class="label"><span></span> Управление репликацией данных</p>
-<h1>Данные там,<br>где они <em>нужны.</em></h1>
-<p class="intro">Реплицируйте объектные хранилища, снимки томов и наборы файлов между дата-центрами. Управляйте маршрутами и проверяйте готовность копий в одной панели.</p>
-<div class="actions"><a class="btn primary" href="#console">Открыть демопанель <span aria-hidden="true">↗</span></a><a class="btn ghost" href="#platform">Как это работает <span aria-hidden="true">↓</span></a></div>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Обзор в операторской консоли Regionflow.">
+<title>Обзор · Regionflow</title><link rel="icon" href="/icon.svg"><link rel="stylesheet" href="/styles.css"><script src="/app.js" defer></script></head>
+<body><a class="skip" href="#main">К содержимому</a>
+<aside class="sidebar" id="sidebar">
+<a class="brand" href="/"><img src="/icon.svg" width="34" height="34" alt=""><span>regionflow<small>ОПЕРАТОРСКАЯ КОНСОЛЬ</small></span></a>
+<nav aria-label="Разделы консоли"><section><p>Операции</p><a href="/" aria-current="page"><i aria-hidden="true">◈</i>Обзор</a><a href="/sites"><i aria-hidden="true">▦</i>Площадки</a><a href="/links"><i aria-hidden="true">⇄</i>Каналы</a><a href="/replication"><i aria-hidden="true">▱</i>Репликация</a></section><section><p>Эксплуатация</p><a href="/maintenance"><i aria-hidden="true">▣</i>Окна работ</a><a href="/incidents"><i aria-hidden="true">◇</i>Инциденты</a><a href="/capacity"><i aria-hidden="true">▥</i>Ёмкость</a></section><section><p>Справочная</p><a href="/runbooks"><i aria-hidden="true">▤</i>Регламенты</a><a href="/glossary"><i aria-hidden="true">≡</i>Глоссарий</a></section><section class="nav-extension"><p>Инженерные данные</p><a href="/observability"><i aria-hidden="true">◉</i>Наблюдаемость</a><a href="/telemetry"><i aria-hidden="true">▥</i>История измерений</a><a href="/inventory"><i aria-hidden="true">▧</i>Инвентаризация</a><a href="/change-log"><i aria-hidden="true">≋</i>Журнал изменений</a><a href="/reports"><i aria-hidden="true">▤</i>Отчёты</a><a href="/dependencies"><i aria-hidden="true">⇆</i>Карта зависимостей</a><a href="/shift"><i aria-hidden="true">☑</i>Передача смены</a></section></nav>
+<div class="sidebar-foot"><span class="lamp"></span> Демонстрационный контур</div></aside>
+<div class="workspace">
+<header class="toolbar"><button class="menu control" type="button" aria-expanded="false" aria-controls="sidebar">Разделы</button><div class="crumb"><strong>Обзор</strong></div><button class="search control" type="button"><span aria-hidden="true">⌕</span> Поиск <kbd>Ctrl K</kbd></button></header>
+<main id="main" tabindex="-1">
+<section class="hero"><img src="/assets/hero.webp" alt="Серверный зал дата-центра" width="768" height="512"><div>
+<p class="context"><span class="lamp"></span> Демонстрационный контур</p><h1>Межрегиональная<br>инфраструктура</h1>
+<p>Площадки, каналы связи и состояние репликации между дата-центрами.</p>
+<div class="actions"><a class="button primary" href="/links">Открыть каналы</a><a class="button secondary" href="/replication">Репликация</a></div></div></section>
+<div class="metrics"><article><small>Площадки</small><strong>3</strong><span>EU-CENTRAL / NORTH / EAST</span></article><article><small>Межплощадочные каналы</small><strong>3</strong><span>2 основных · 1 резервный</span></article><article><small>Задания репликации</small><strong>4</strong><span>3 в норме · 1 в работе</span></article><article><small>Объём на площадках</small><strong>84,2 ТБ</strong><span>Суммарно по трём площадкам</span></article></div>
+<div class="split overview"><section class="panel block"><div class="panel-head"><h2>Топология</h2><a class="quiet" href="/sites">Все площадки ↗</a></div><div class="topology"><div class="topology-map" aria-label="Три площадки и три межплощадочных канала">
+<svg viewBox="0 0 500 240" preserveAspectRatio="none" aria-hidden="true"><path d="M115 119 L374 53 M115 119 L374 187" class="active-link"/><path d="M374 53 V187" class="standby-link"/></svg>
+<a href="/fra-01" class="node node-origin"><strong>FRA-01</strong><small>Франкфурт</small></a>
+<a href="/sto-01" class="node node-north"><strong>STO-01</strong><small>Стокгольм</small></a>
+<a href="/waw-01" class="node node-east"><strong>WAW-01</strong><small>Варшава</small></a></div>
+<div class="topology-key"><span>Основной канал</span><span>Резервный канал</span></div></div></section>
+<section class="panel block"><div class="panel-head"><h2>Оперативный журнал</h2><a class="quiet" href="/incidents">Инциденты ↗</a></div><div class="timeline"><a href="/inc-028"><span><strong>Рост очереди снапшотов</strong><small>WAW-01 · 28 ноя · 14:18 UTC</small></span><span class="badge warn">Наблюдение</span></a><a href="/mw-104"><span><strong>Обновление коммутаторов FRA-01</strong><small>FRA-01 · 06 дек · 01:00–03:00 UTC</small></span><span class="badge neutral">Запланировано</span></a><a href="/mw-105"><span><strong>Проверка восстановления STO-01</strong><small>STO-01 · 10 дек · 02:00–04:00 UTC</small></span><span class="badge neutral">Запланировано</span></a></div></section></div>
+<div class="section-title"><h2>Площадки</h2><a class="quiet" href="/sites">Каталог площадок ↗</a></div><div class="cards"><a class="site-card" href="/fra-01"><img src="/assets/site.webp" alt="Инфраструктура дата-центра" loading="lazy" width="768" height="512">
+<div><small>EU-CENTRAL / FRA-01</small><h2>Франкфурт <span aria-hidden="true">↗</span></h2><p>Хранилище источника и основной узел межрегионального обмена.</p><b>38,4 ТБ</b> <span>данных в примере</span></div></a><a class="site-card" href="/sto-01"><img src="/assets/hero.webp" alt="Инфраструктура дата-центра" loading="lazy" width="768" height="512">
+<div><small>EU-NORTH / STO-01</small><h2>Стокгольм <span aria-hidden="true">↗</span></h2><p>Северная реплика и проверка восстановления объектного хранилища.</p><b>26,1 ТБ</b> <span>данных в примере</span></div></a><a class="site-card" href="/waw-01"><img src="/assets/cooling.webp" alt="Инфраструктура дата-центра" loading="lazy" width="768" height="512">
+<div><small>EU-EAST / WAW-01</small><h2>Варшава <span aria-hidden="true">↗</span></h2><p>Восточная реплика, архивные копии и резервные снапшоты.</p><b>19,7 ТБ</b> <span>данных в примере</span></div></a></div>
+<div class="section-title"><h2>Инженерные данные</h2><a class="button secondary" href="/observability">Наблюдаемость ↗</a></div><div class="cards"><a href="/telemetry" class="site-card"><img src="/assets/fiber.webp" alt="" loading="lazy" width="768" height="512"><div><small>01–30 ОКТ 2026</small><h2>Сетевой срез <span aria-hidden="true">↗</span></h2><p>Суточные выгрузки и почасовые графики задержки.</p></div></a><a href="/capacity" class="site-card"><img src="/assets/site.webp" alt="" loading="lazy" width="768" height="512"><div><small>3 ПЛОЩАДКИ</small><h2>Ёмкость площадок <span aria-hidden="true">↗</span></h2><p>Загрузка хранилищ и объёмы реплик.</p></div></a><a href="/change-log" class="site-card"><img src="/assets/cooling.webp" alt="" loading="lazy" width="768" height="512"><div><small>3 ЗАПИСИ</small><h2>История работ <span aria-hidden="true">↗</span></h2><p>Плановые изменения и проверки после работ.</p></div></a></div><div class="actions"><a class="button secondary" href="/dependencies">Карта зависимостей ↗</a><a class="button secondary" href="/shift">Открыть лист смены ↗</a></div></main>
+<footer><a href="/">Regionflow</a><span>Демонстрационные данные · Время в UTC</span><a class="" href="/runbooks">Регламенты</a></footer>
 </div>
-<figure class="topology" aria-label="Пример репликации из Франкфурта в Стокгольм и Варшаву">
-<figcaption><span>Схема репликации</span><span class="sample">Пример</span></figcaption>
-<div class="grid-art">
-<div class="region origin"><span class="node-icon" aria-hidden="true">▤</span><div><small>ИСТОЧНИК · EU-CENTRAL</small><strong>Франкфурт</strong></div></div>
-<div class="connection"><i></i><span></span><i></i></div>
-<div class="targets">
-<div class="region"><span class="node-icon" aria-hidden="true">▤</span><div><small>EU-NORTH</small><strong>Стокгольм</strong></div></div>
-<div class="region"><span class="node-icon" aria-hidden="true">▤</span><div><small>EU-EAST</small><strong>Варшава</strong></div></div>
-</div>
-</div>
-<div class="figure-foot"><span class="dot"></span> 2 целевых региона <span class="figure-right">Object storage</span></div>
-</figure>
-</section>
-<section id="console" class="console-band"><div class="wrap">
-<div class="section-head"><div><p class="eyebrow">Панель управления</p><h2>Контроль каждой реплики</h2></div><p>Выберите набор данных и посмотрите маршрут, объём передачи и состояние копии.</p></div>
-<div class="dashboard">
-<div class="dash-top"><div class="dash-title"><img src="icon.svg" width="24" height="24" alt=""> Обзор репликации</div><span class="sample">Демонстрационные данные</span></div>
-<div class="dash-content">
-<div class="metrics">
-<div><small>Маршруты</small><strong>3</strong></div><div><small>Копии готовы</small><strong>2 <span>/ 3</span></strong></div><div><small>Передано в примере</small><strong>1,41 <span>ТБ</span></strong></div>
-</div>
-<div class="dash-bottom">
-<div class="route-list"><h3>Наборы данных</h3><div id="routes" class="routes" aria-label="Выбор набора данных">
-<button type="button" data-route="0" aria-pressed="true"><span><strong>media-assets</strong><small>Франкфурт → Стокгольм</small></span><span class="state ready">Готово</span></button>
-<button type="button" data-route="1" aria-pressed="false"><span><strong>db-snapshots</strong><small>Франкфурт → Варшава</small></span><span class="state running">В процессе</span></button>
-<button type="button" data-route="2" aria-pressed="false"><span><strong>config-bundles</strong><small>Стокгольм → Варшава</small></span><span class="state ready">Готово</span></button>
-</div></div>
-<div class="detail" aria-live="polite">
-<div class="detail-top"><div><small id="detail-type">Объектное хранилище</small><h3 id="detail-name">media-assets</h3></div><span id="detail-state" class="state ready">Готово</span></div>
-<dl><div><dt>Маршрут</dt><dd id="detail-route">Франкфурт → Стокгольм</dd></div><div><dt>Политика</dt><dd id="detail-policy">Каждые 15 минут</dd></div><div><dt>Объём копии</dt><dd id="detail-size">1,20 ТБ</dd></div></dl>
-<label for="progress" id="progress-text">Передано 100%</label><progress id="progress" value="100" max="100">100%</progress>
-<button class="text-button" type="button" id="export">Скачать сводку маршрута ↓</button>
-</div>
-</div>
-</div>
-</div>
-</div></section>
-<section id="platform" class="wrap section">
-<div class="section-head"><div><p class="eyebrow">Платформа</p><h2>От источника до готовой копии</h2></div><p>Задайте состав реплики и проверьте, что её можно использовать в целевом регионе.</p></div>
-<div class="cards">
-<article><span class="card-icon">▤</span><h3>Выберите источник</h3><p>Укажите бакет и префикс объектов, конкретный снимок тома или версию набора файлов.</p></article>
-<article><span class="card-icon">⇢</span><h3>Настройте маршрут</h3><p>Выберите целевые регионы и расписание. Объём зависит от размера исходного набора и количества копий.</p></article>
-<article><span class="card-icon">✓</span><h3>Проверьте готовность</h3><p>Сверьте объём, версию и статус каждой копии перед восстановлением или переключением нагрузки.</p></article>
-</div>
-</section>
-<section id="regions" class="region-band"><div class="wrap section">
-<div class="section-head"><div><p class="eyebrow">Регионы</p><h2>Маршруты между площадками</h2></div><p>В демонстрационной конфигурации доступны три европейских региона.</p></div>
-<div class="cards region-cards">
-<article><span class="region-code">EU-CENTRAL</span><h3>Франкфурт</h3><p>Источник медиафайлов и снимков базы данных.</p></article>
-<article><span class="region-code">EU-NORTH</span><h3>Стокгольм</h3><p>Копия медиафайлов и источник конфигураций.</p></article>
-<article><span class="region-code">EU-EAST</span><h3>Варшава</h3><p>Целевой регион для снимков и конфигураций.</p></article>
-</div></div></section>
-<section id="docs" class="wrap section docs">
-<div><p class="eyebrow">Документация</p><h2>Работа с репликами</h2></div>
-<div>
-<details><summary>Что входит в полную и инкрементальную копию?</summary><p>Полная копия охватывает весь выбранный набор. Инкрементальная передача переносит изменения с предыдущей версии. В режиме репликации по префиксу охват ограничен соответствующими объектами.</p></details>
-<details><summary>Как определить объём копии?</summary><p>Выберите тип данных и область копирования. Для объектов учитывается сумма размеров по выбранному префиксу, для снимка — размер выбранной версии. При нескольких целевых регионах каждый получает свою копию.</p></details>
-<details><summary>Что содержит сводка из демопанели?</summary><p>JSON-файл содержит имя набора, тип, исходный и целевой регионы, политику, объём и состояние выбранного маршрута. Он формируется в браузере из демонстрационных данных.</p></details>
-</div>
-</section>
-</main>
-<footer><div class="wrap foot"><a class="brand" href="#"><img src="icon.svg" alt="" width="30" height="30">regionflow<span>.</span></a><p>Межрегиональная репликация данных</p><a href="#console">Демопанель ↗</a></div></footer>
-</body>
-</html>
+<dialog id="search-dialog"><form method="dialog"><label for="site-search">Поиск по консоли</label><button class="control" aria-label="Закрыть поиск">×</button></form>
+<input id="site-search" type="search" placeholder="Площадка, канал, инцидент…" autocomplete="off"><div id="search-results"></div></dialog>
+</body></html>
