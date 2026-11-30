@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Regionflow — платформа межрегиональной репликации объектных хранилищ, снимков и наборов данных.">
+<title>Regionflow — межрегиональная репликация</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">К содержимому</a>
+<header class="top"><div class="wrap nav">
+<a class="brand" href="#"><img src="icon.svg" alt="" width="34" height="34">regionflow<span>.</span></a>
+<nav aria-label="Основная навигация"><a href="#platform">Платформа</a><a href="#regions">Регионы</a><a href="#docs">Документация</a></nav>
+<a class="btn ghost small" href="#console">Открыть демо <span aria-hidden="true">↗</span></a>
+</div></header>
+<main id="main">
+<section class="hero wrap">
+<div class="hero-copy">
+<p class="label"><span></span> Управление репликацией данных</p>
+<h1>Данные там,<br>где они <em>нужны.</em></h1>
+<p class="intro">Реплицируйте объектные хранилища, снимки томов и наборы файлов между дата-центрами. Управляйте маршрутами и проверяйте готовность копий в одной панели.</p>
+<div class="actions"><a class="btn primary" href="#console">Открыть демопанель <span aria-hidden="true">↗</span></a><a class="btn ghost" href="#platform">Как это работает <span aria-hidden="true">↓</span></a></div>
+</div>
+<figure class="topology" aria-label="Пример репликации из Франкфурта в Стокгольм и Варшаву">
+<figcaption><span>Схема репликации</span><span class="sample">Пример</span></figcaption>
+<div class="grid-art">
+<div class="region origin"><span class="node-icon" aria-hidden="true">▤</span><div><small>ИСТОЧНИК · EU-CENTRAL</small><strong>Франкфурт</strong></div></div>
+<div class="connection"><i></i><span></span><i></i></div>
+<div class="targets">
+<div class="region"><span class="node-icon" aria-hidden="true">▤</span><div><small>EU-NORTH</small><strong>Стокгольм</strong></div></div>
+<div class="region"><span class="node-icon" aria-hidden="true">▤</span><div><small>EU-EAST</small><strong>Варшава</strong></div></div>
+</div>
+</div>
+<div class="figure-foot"><span class="dot"></span> 2 целевых региона <span class="figure-right">Object storage</span></div>
+</figure>
+</section>
+<section id="console" class="console-band"><div class="wrap">
+<div class="section-head"><div><p class="eyebrow">Панель управления</p><h2>Контроль каждой реплики</h2></div><p>Выберите набор данных и посмотрите маршрут, объём передачи и состояние копии.</p></div>
+<div class="dashboard">
+<div class="dash-top"><div class="dash-title"><img src="icon.svg" width="24" height="24" alt=""> Обзор репликации</div><span class="sample">Демонстрационные данные</span></div>
+<div class="dash-content">
+<div class="metrics">
+<div><small>Маршруты</small><strong>3</strong></div><div><small>Копии готовы</small><strong>2 <span>/ 3</span></strong></div><div><small>Передано в примере</small><strong>1,41 <span>ТБ</span></strong></div>
+</div>
+<div class="dash-bottom">
+<div class="route-list"><h3>Наборы данных</h3><div id="routes" class="routes" aria-label="Выбор набора данных">
+<button type="button" data-route="0" aria-pressed="true"><span><strong>media-assets</strong><small>Франкфурт → Стокгольм</small></span><span class="state ready">Готово</span></button>
+<button type="button" data-route="1" aria-pressed="false"><span><strong>db-snapshots</strong><small>Франкфурт → Варшава</small></span><span class="state running">В процессе</span></button>
+<button type="button" data-route="2" aria-pressed="false"><span><strong>config-bundles</strong><small>Стокгольм → Варшава</small></span><span class="state ready">Готово</span></button>
+</div></div>
+<div class="detail" aria-live="polite">
+<div class="detail-top"><div><small id="detail-type">Объектное хранилище</small><h3 id="detail-name">media-assets</h3></div><span id="detail-state" class="state ready">Готово</span></div>
+<dl><div><dt>Маршрут</dt><dd id="detail-route">Франкфурт → Стокгольм</dd></div><div><dt>Политика</dt><dd id="detail-policy">Каждые 15 минут</dd></div><div><dt>Объём копии</dt><dd id="detail-size">1,20 ТБ</dd></div></dl>
+<label for="progress" id="progress-text">Передано 100%</label><progress id="progress" value="100" max="100">100%</progress>
+<button class="text-button" type="button" id="export">Скачать сводку маршрута ↓</button>
+</div>
+</div>
+</div>
+</div>
+</div></section>
+<section id="platform" class="wrap section">
+<div class="section-head"><div><p class="eyebrow">Платформа</p><h2>От источника до готовой копии</h2></div><p>Задайте состав реплики и проверьте, что её можно использовать в целевом регионе.</p></div>
+<div class="cards">
+<article><span class="card-icon">▤</span><h3>Выберите источник</h3><p>Укажите бакет и префикс объектов, конкретный снимок тома или версию набора файлов.</p></article>
+<article><span class="card-icon">⇢</span><h3>Настройте маршрут</h3><p>Выберите целевые регионы и расписание. Объём зависит от размера исходного набора и количества копий.</p></article>
+<article><span class="card-icon">✓</span><h3>Проверьте готовность</h3><p>Сверьте объём, версию и статус каждой копии перед восстановлением или переключением нагрузки.</p></article>
+</div>
+</section>
+<section id="regions" class="region-band"><div class="wrap section">
+<div class="section-head"><div><p class="eyebrow">Регионы</p><h2>Маршруты между площадками</h2></div><p>В демонстрационной конфигурации доступны три европейских региона.</p></div>
+<div class="cards region-cards">
+<article><span class="region-code">EU-CENTRAL</span><h3>Франкфурт</h3><p>Источник медиафайлов и снимков базы данных.</p></article>
+<article><span class="region-code">EU-NORTH</span><h3>Стокгольм</h3><p>Копия медиафайлов и источник конфигураций.</p></article>
+<article><span class="region-code">EU-EAST</span><h3>Варшава</h3><p>Целевой регион для снимков и конфигураций.</p></article>
+</div></div></section>
+<section id="docs" class="wrap section docs">
+<div><p class="eyebrow">Документация</p><h2>Работа с репликами</h2></div>
+<div>
+<details><summary>Что входит в полную и инкрементальную копию?</summary><p>Полная копия охватывает весь выбранный набор. Инкрементальная передача переносит изменения с предыдущей версии. В режиме репликации по префиксу охват ограничен соответствующими объектами.</p></details>
+<details><summary>Как определить объём копии?</summary><p>Выберите тип данных и область копирования. Для объектов учитывается сумма размеров по выбранному префиксу, для снимка — размер выбранной версии. При нескольких целевых регионах каждый получает свою копию.</p></details>
+<details><summary>Что содержит сводка из демопанели?</summary><p>JSON-файл содержит имя набора, тип, исходный и целевой регионы, политику, объём и состояние выбранного маршрута. Он формируется в браузере из демонстрационных данных.</p></details>
+</div>
+</section>
+</main>
+<footer><div class="wrap foot"><a class="brand" href="#"><img src="icon.svg" alt="" width="30" height="30">regionflow<span>.</span></a><p>Межрегиональная репликация данных</p><a href="#console">Демопанель ↗</a></div></footer>
+</body>
+</html>
