@@ -507,7 +507,13 @@ function openSearch() {
 document.querySelector('.search').addEventListener('click', openSearch);
 searchInput.addEventListener('input', updateSearch);
 searchInput.addEventListener('keydown', event => {
-  if (event.key === 'Enter') results.querySelector('a')?.click();
+  if (event.key === 'Escape') {
+    event.preventDefault();
+    event.stopPropagation();
+    searchDialog.close();
+  } else if (event.key === 'Enter') {
+    results.querySelector('a')?.click();
+  }
 });
 document.addEventListener('keydown', event => {
   if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {

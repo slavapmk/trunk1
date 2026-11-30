@@ -257,3 +257,13 @@ dialog input { width: 100%; }
 .engineering-legend span:nth-child(1) { color: #76e4c5; }
 .engineering-legend span:nth-child(2) { color: #bbabff; }
 .engineering-legend span:nth-child(3) { color: #ffbd85; }
+
+.block ol a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+
+.error-page { min-height: 100vh; display: flex; flex-direction: column; }
+.error-page header { border-bottom: 1px solid var(--border); }
+.error-page main { display: flex; align-items: center; max-width: 760px; }
+.error-page section { width: 100%; padding: clamp(24px, 5vw, 48px); }
+.error-page h1 { font-size: clamp(30px, 5vw, 52px); }
+.error-page h1 + p { margin-top: 14px; color: var(--muted); }
+.error-code { color: var(--accent); font-weight: 700; margin-bottom: 12px; }
