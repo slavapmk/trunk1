@@ -36,3 +36,42 @@ function sendMetrics() {
   fetch('/api/metrics/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(sample), cache: 'no-store', keepalive: true }).catch(() => {});
 }
 setInterval(sendMetrics, 60000);
+const catalogSearch = document.querySelector('#catalog-search');
+if (catalogSearch) {
+  const items = [...document.querySelectorAll('#catalog-list .directory-item')];
+  const count = document.querySelector('#catalog-count');
+  const normalize = value => value.toLocaleLowerCase('ru').replaceAll('ё', 'е').trim();
+  catalogSearch.addEventListener('input', () => {
+    const query = normalize(catalogSearch.value);
+    let visible = 0;
+    for (const item of items) {
+      item.hidden = !normalize(item.textContent + " " + (item.dataset.keywords || "")).includes(query);
+      if (!item.hidden) visible++;
+    }
+    count.textContent = query ? (visible ? `Найдено разделов: ${visible}` : 'Ничего не найдено. Попробуйте другой запрос.') : 'Все разделы';
+  });
+}
+const systemTabs = [...document.querySelectorAll('.systems-selector [role="tab"]')];
+function activateSystem(tab, moveFocus = false) {
+  for (const item of systemTabs) {
+    const active = item === tab;
+    item.setAttribute('aria-selected', String(active));
+    item.tabIndex = active ? 0 : -1;
+    document.getElementById(item.getAttribute('aria-controls')).hidden = !active;
+  }
+  if (moveFocus) tab.focus();
+}
+for (const tab of systemTabs) {
+  tab.addEventListener('click', () => activateSystem(tab));
+  tab.addEventListener('keydown', event => {
+    const index = systemTabs.indexOf(tab);
+    let next;
+    if (event.key === 'ArrowDown' || event.key === 'ArrowRight') next = (index + 1) % systemTabs.length;
+    else if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') next = (index - 1 + systemTabs.length) % systemTabs.length;
+    else if (event.key === 'Home') next = 0;
+    else if (event.key === 'End') next = systemTabs.length - 1;
+    else return;
+    event.preventDefault();
+    activateSystem(systemTabs[next], true);
+  });
+}
