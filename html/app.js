@@ -476,8 +476,10 @@ const menu = document.querySelector('.menu');
 const sidebar = document.querySelector('#sidebar');
 
 function updateSearch() {
-  const words = searchInput.value.trim().toLocaleLowerCase('ru').split(/\s+/);
+  const query = searchInput.value.trim().toLocaleLowerCase('ru');
+  const words = query.split(/\s+/);
   const matches = pages.filter(({title, category, url, keywords}) => {
+    if (!query && category === 'Телеметрия') return false;
     const text = [title, category, url, keywords].join(' ').toLocaleLowerCase('ru');
     return words.every(word => text.includes(word));
   });
