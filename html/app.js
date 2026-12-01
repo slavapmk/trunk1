@@ -23,7 +23,7 @@ form.addEventListener('submit', async event => {
     if (!response.ok) throw new Error('unavailable');
     message.textContent = 'Не удалось войти. Повторите попытку позже.';
   } catch {
-    message.textContent = 'Сервис авторизации временно недоступен. Ошибка 503. Попробуйте позже.';
+    message.textContent = 'Сервис авторизации временно недоступен. Попробуйте позже.';
   } finally {
     form.elements.password.value = '';
     message.hidden = false;
