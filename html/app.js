@@ -75,3 +75,44 @@ for (const tab of systemTabs) {
     activateSystem(systemTabs[next], true);
   });
 }
+const rackPlanner = document.querySelector('#rack-planner');
+if (rackPlanner) {
+  const result = document.querySelector('#rack-result');
+  const detail = document.querySelector('#rack-message');
+  function updateRack() {
+    const inputs = [...rackPlanner.querySelectorAll('input')];
+    if (inputs.some(input => !input.validity.valid || input.value === '')) {
+      result.textContent = '—';
+      detail.textContent = 'Высота: 1–100 U; занято и резерв: 0–100 U';
+      return;
+    }
+    const total = Number(rackPlanner.elements.total.value);
+    const used = Number(rackPlanner.elements.used.value);
+    const reserved = Number(rackPlanner.elements.reserved.value);
+    const free = total - used - reserved;
+    if (free < 0) {
+      result.textContent = 'Не хватает места';
+      detail.textContent = `Превышение: ${Math.abs(free)} U`;
+    } else {
+      result.textContent = `${free} U`;
+      detail.textContent = 'Для дальнейшего размещения';
+    }
+  }
+  rackPlanner.addEventListener('input', updateRack);
+  rackPlanner.addEventListener('submit', event => event.preventDefault());
+  updateRack();
+}
+const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+if ('IntersectionObserver' in window && !motionPreference.matches) {
+  const revealObserver = new IntersectionObserver((entries, observer) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      if (!motionPreference.matches) entry.target.animate([
+        { opacity: 0.65, transform: 'translateY(12px)' },
+        { opacity: 1, transform: 'translateY(0)' }
+      ], { duration: 420, easing: 'cubic-bezier(.2,.7,.2,1)' });
+      observer.unobserve(entry.target);
+    }
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.guide-card, .article-section, .faq-list details, .systems-layout, .planner-layout').forEach(element => revealObserver.observe(element));
+}
