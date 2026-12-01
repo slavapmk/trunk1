@@ -225,13 +225,13 @@ const pages = [
     "url": "/telemetry-nov-01",
     "title": "Телеметрия · 01 ноября",
     "category": "Телеметрия",
-    "keywords": "2026-11-01 Штатная синтетическая нагрузка RF-L01 RF-L02 RF-L03"
+    "keywords": "2026-11-01 Штатная нагрузка RF-L01 RF-L02 RF-L03"
   },
   {
     "url": "/telemetry-nov-02",
     "title": "Телеметрия · 02 ноября",
     "category": "Телеметрия",
-    "keywords": "2026-11-02 Штатная синтетическая нагрузка RF-L01 RF-L02 RF-L03"
+    "keywords": "2026-11-02 Штатная нагрузка RF-L01 RF-L02 RF-L03"
   },
   {
     "url": "/telemetry-nov-03",
@@ -243,13 +243,13 @@ const pages = [
     "url": "/telemetry-nov-04",
     "title": "Телеметрия · 04 ноября",
     "category": "Телеметрия",
-    "keywords": "2026-11-04 Штатная синтетическая нагрузка RF-L01 RF-L02 RF-L03"
+    "keywords": "2026-11-04 Штатная нагрузка RF-L01 RF-L02 RF-L03"
   },
   {
     "url": "/telemetry-nov-05",
     "title": "Телеметрия · 05 ноября",
     "category": "Телеметрия",
-    "keywords": "2026-11-05 Штатная синтетическая нагрузка RF-L01 RF-L02 RF-L03"
+    "keywords": "2026-11-05 Штатная нагрузка RF-L01 RF-L02 RF-L03"
   },
   {
     "url": "/telemetry-nov-06",
@@ -261,19 +261,19 @@ const pages = [
     "url": "/telemetry-nov-07",
     "title": "Телеметрия · 07 ноября",
     "category": "Телеметрия",
-    "keywords": "2026-11-07 Штатная синтетическая нагрузка RF-L01 RF-L02 RF-L03"
+    "keywords": "2026-11-07 Штатная нагрузка RF-L01 RF-L02 RF-L03"
   },
   {
     "url": "/telemetry-nov-08",
     "title": "Телеметрия · 08 ноября",
     "category": "Телеметрия",
-    "keywords": "2026-11-08 Штатная синтетическая нагрузка RF-L01 RF-L02 RF-L03"
+    "keywords": "2026-11-08 Штатная нагрузка RF-L01 RF-L02 RF-L03"
   },
   {
     "url": "/telemetry-nov-09",
     "title": "Телеметрия · 09 ноября",
     "category": "Телеметрия",
-    "keywords": "2026-11-09 Штатная синтетическая нагрузка RF-L01 RF-L02 RF-L03"
+    "keywords": "2026-11-09 Штатная нагрузка RF-L01 RF-L02 RF-L03"
   },
   {
     "url": "/telemetry-nov-10",
@@ -285,19 +285,19 @@ const pages = [
     "url": "/telemetry-nov-11",
     "title": "Телеметрия · 11 ноября",
     "category": "Телеметрия",
-    "keywords": "2026-11-11 Штатная синтетическая нагрузка RF-L01 RF-L02 RF-L03"
+    "keywords": "2026-11-11 Штатная нагрузка RF-L01 RF-L02 RF-L03"
   },
   {
     "url": "/telemetry-nov-12",
     "title": "Телеметрия · 12 ноября",
     "category": "Телеметрия",
-    "keywords": "2026-11-12 Штатная синтетическая нагрузка RF-L01 RF-L02 RF-L03"
+    "keywords": "2026-11-12 Штатная нагрузка RF-L01 RF-L02 RF-L03"
   },
   {
     "url": "/telemetry-nov-13",
     "title": "Телеметрия · 13 ноября",
     "category": "Телеметрия",
-    "keywords": "2026-11-13 Штатная синтетическая нагрузка RF-L01 RF-L02 RF-L03"
+    "keywords": "2026-11-13 Штатная нагрузка RF-L01 RF-L02 RF-L03"
   },
   {
     "url": "/telemetry-nov-14",
@@ -309,19 +309,19 @@ const pages = [
     "url": "/telemetry-nov-15",
     "title": "Телеметрия · 15 ноября",
     "category": "Телеметрия",
-    "keywords": "2026-11-15 Штатная синтетическая нагрузка RF-L01 RF-L02 RF-L03"
+    "keywords": "2026-11-15 Штатная нагрузка RF-L01 RF-L02 RF-L03"
   },
   {
     "url": "/telemetry-nov-16",
     "title": "Телеметрия · 16 ноября",
     "category": "Телеметрия",
-    "keywords": "2026-11-16 Штатная синтетическая нагрузка RF-L01 RF-L02 RF-L03"
+    "keywords": "2026-11-16 Штатная нагрузка RF-L01 RF-L02 RF-L03"
   },
   {
     "url": "/telemetry-nov-17",
     "title": "Телеметрия · 17 ноября",
     "category": "Телеметрия",
-    "keywords": "2026-11-17 Штатная синтетическая нагрузка RF-L01 RF-L02 RF-L03"
+    "keywords": "2026-11-17 Штатная нагрузка RF-L01 RF-L02 RF-L03"
   },
   {
     "url": "/telemetry-nov-18",
@@ -333,19 +333,19 @@ const pages = [
     "url": "/telemetry-nov-19",
     "title": "Телеметрия · 19 ноября",
     "category": "Телеметрия",
-    "keywords": "2026-11-19 Штатная синтетическая нагрузка RF-L01 RF-L02 RF-L03"
+    "keywords": "2026-11-19 Штатная нагрузка RF-L01 RF-L02 RF-L03"
   },
   {
     "url": "/telemetry-nov-20",
     "title": "Телеметрия · 20 ноября",
     "category": "Телеметрия",
-    "keywords": "2026-11-20 Штатная синтетическая нагрузка RF-L01 RF-L02 RF-L03"
+    "keywords": "2026-11-20 Штатная нагрузка RF-L01 RF-L02 RF-L03"
   },
   {
     "url": "/telemetry-nov-21",
     "title": "Телеметрия · 21 ноября",
     "category": "Телеметрия",
-    "keywords": "2026-11-21 Штатная синтетическая нагрузка RF-L01 RF-L02 RF-L03"
+    "keywords": "2026-11-21 Штатная нагрузка RF-L01 RF-L02 RF-L03"
   },
   {
     "url": "/telemetry-nov-22",
@@ -357,19 +357,19 @@ const pages = [
     "url": "/telemetry-nov-23",
     "title": "Телеметрия · 23 ноября",
     "category": "Телеметрия",
-    "keywords": "2026-11-23 Штатная синтетическая нагрузка RF-L01 RF-L02 RF-L03"
+    "keywords": "2026-11-23 Штатная нагрузка RF-L01 RF-L02 RF-L03"
   },
   {
     "url": "/telemetry-nov-24",
     "title": "Телеметрия · 24 ноября",
     "category": "Телеметрия",
-    "keywords": "2026-11-24 Штатная синтетическая нагрузка RF-L01 RF-L02 RF-L03"
+    "keywords": "2026-11-24 Штатная нагрузка RF-L01 RF-L02 RF-L03"
   },
   {
     "url": "/telemetry-nov-25",
     "title": "Телеметрия · 25 ноября",
     "category": "Телеметрия",
-    "keywords": "2026-11-25 Штатная синтетическая нагрузка RF-L01 RF-L02 RF-L03"
+    "keywords": "2026-11-25 Штатная нагрузка RF-L01 RF-L02 RF-L03"
   },
   {
     "url": "/telemetry-nov-26",
@@ -381,13 +381,13 @@ const pages = [
     "url": "/telemetry-nov-27",
     "title": "Телеметрия · 27 ноября",
     "category": "Телеметрия",
-    "keywords": "2026-11-27 Штатная синтетическая нагрузка RF-L01 RF-L02 RF-L03"
+    "keywords": "2026-11-27 Штатная нагрузка RF-L01 RF-L02 RF-L03"
   },
   {
     "url": "/telemetry-nov-28",
     "title": "Телеметрия · 28 ноября",
     "category": "Телеметрия",
-    "keywords": "2026-11-28 Штатная синтетическая нагрузка RF-L01 RF-L02 RF-L03"
+    "keywords": "2026-11-28 Штатная нагрузка RF-L01 RF-L02 RF-L03"
   },
   {
     "url": "/telemetry-nov-29",
@@ -399,7 +399,7 @@ const pages = [
     "url": "/telemetry-nov-30",
     "title": "Телеметрия · 30 ноября",
     "category": "Телеметрия",
-    "keywords": "2026-11-30 Штатная синтетическая нагрузка RF-L01 RF-L02 RF-L03"
+    "keywords": "2026-11-30 Штатная нагрузка RF-L01 RF-L02 RF-L03"
   },
   {
     "url": "/november",
