@@ -4,7 +4,6 @@ services:
     container_name: nginx
     network_mode: host
     volumes:
-      - ./nginx_cache:/var/cache/nginx
       - ./nginx.conf:/etc/nginx/nginx.conf:ro
       - ./sites-prod.conf:/etc/nginx/sites-prod.conf:ro
       - /etc/letsencrypt:/etc/letsencrypt:ro
